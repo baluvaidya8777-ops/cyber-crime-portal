@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Crime Portal — Report &amp; Track Cyber Incidents</title>
+  <meta name="description" content="Cyber Crime Portal for registering cyber incident complaints, uploading evidence, tracking complaint timelines, checking cyber safety tips, and accessing 1930 helpline guidance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Notice & 1930 Helpline Bar -->
+  <div class="top-utility-bar">
+    <div class="container top-bar-inner">
+      <div class="helpline-notice-text">
+        <span class="notice-tag">NOTICE</span>
+        <span>This portal is for educational and training use — not an official government reporting service.</span>
+      </div>
+      <div class="helpline-quick">
+        <span class="helpline-label">National Cyber Helpline:</span>
+        <button type="button" class="helpline-pill" data-action="open-helpline" aria-label="Open Cybercrime Helpline 1930 details">
+          <span class="helpline-dot" aria-hidden="true"></span>
+          <strong>1930</strong>
+          <span>(24×7)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-route="home" aria-label="Cyber Crime Portal Home">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 3L34 8.5V19C34 28 28 34.8 20 37C12 34.8 6 28 6 19V8.5L20 3Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2" />
+            <path d="M20 9.5L28 13V19C28 24.4 24.5 28.8 20 30.5C15.5 28.8 12 24.4 12 19V13L20 9.5Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" />
+            <path d="M16.5 19.5L19 22L24 16.5" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Cyber Crime Portal</span>
+          <span class="brand-tag">Citizen Reporting &amp; Safety</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-route="home">Home</a>
+        <a href="#report" class="nav-link" data-route="report">Report Cyber Crime</a>
+        <a href="#track" class="nav-link" data-route="track">Track Complaint</a>
+        <a href="#safety" class="nav-link" data-route="safety">Cyber Safety Tips</a>
+        <a href="#contact" class="nav-link" data-route="contact">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-danger-soft btn-sm nav-helpline-btn" data-action="open-helpline">
+          Helpline 1930
+        </button>
+        <a href="#report" class="btn btn-primary btn-sm" data-route="report">
+          Report Incident
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="mobile-drawer-inner container">
+        <a href="#home" class="mobile-nav-link active" data-route="home">Home</a>
+        <a href="#report" class="mobile-nav-link" data-route="report">Report Cyber Crime</a>
+        <a href="#track" class="mobile-nav-link" data-route="track">Track Complaint</a>
+        <a href="#safety" class="mobile-nav-link" data-route="safety">Cyber Safety Tips</a>
+        <a href="#contact" class="mobile-nav-link" data-route="contact">Contact Us</a>
+        <div class="mobile-drawer-cta">
+          <button type="button" class="btn btn-danger-soft btn-block" data-action="open-helpline">
+            Emergency Helpline: 1930
+          </button>
+          <a href="#report" class="btn btn-primary btn-block" data-route="report">
+            File a Complaint
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Page Container -->
+  <main id="app-main">
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view active" data-page="home" aria-labelledby="home-heading">
+      <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-eyebrow">ONLINE INCIDENT REPORTING &amp; TRACKING</div>
+            <h1 id="home-heading" class="hero-title">
+              Report <em>Cyber Crime</em> &amp; Track Your Complaint Clearly
+            </h1>
+            <p class="hero-subtitle">
+              A comprehensive portal to register cybercrime complaints, attach supporting evidence, generate a reference ID, follow your case status timeline, and review practical online safety steps.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#report" class="btn btn-primary btn-lg" data-route="report">
+                <span>Report Cyber Crime</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="#track" class="btn btn-outline btn-lg" data-route="track">
+                Track Complaint
+              </a>
+              <button type="button" class="btn btn-danger-soft btn-lg" data-action="open-helpline">
+                1930 Helpline Info
+              </button>
+            </div>
+
+            <!-- Summary Stats Strip -->
+            <div class="hero-metrics card">
+              <div class="metric-item">
+                <span class="metric-value" id="metric-total-cases">3</span>
+                <span class="metric-label">Saved Complaints (Local)</span>
+              </div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric-item">
+                <span class="metric-value text-red">1930</span>
+                <span class="metric-label">Financial Fraud Helpline</span>
+              </div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric-item">
+                <span class="metric-value text-blue">4 Steps</span>
+                <span class="metric-label">Live Case Timeline</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Light-Theme Cybersecurity Illustration -->
+          <div class="hero-visual">
+            <div class="card hero-illustration-card">
+              <svg class="hero-cyber-svg" viewBox="0 0 460 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cyber Crime Portal Protection Illustration">
+                <rect x="14" y="14" width="432" height="312" rx="14" fill="#f8fafc" stroke="#e2e8f0" />
+                <!-- Top browser/window bar -->
+                <rect x="14" y="14" width="432" height="38" rx="14" fill="#eff6ff" />
+                <rect x="14" y="38" width="432" height="14" fill="#eff6ff" />
+                <line x1="14" y1="52" x2="446" y2="52" stroke="#dbeafe" />
+                <circle cx="36" cy="33" r="4.5" fill="#93c5fd" />
+                <circle cx="52" cy="33" r="4.5" fill="#bfdbfe" />
+                <circle cx="68" cy="33" r="4.5" fill="#dbeafe" />
+                <text x="88" y="37" fill="#1e3a8a" font-family="Inter, sans-serif" font-size="11" font-weight="600">Cyber Crime Portal — Case Intake &amp; Verification</text>
+
+                <!-- Left panel lines -->
+                <rect x="34" y="72" width="166" height="114" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+                <rect x="48" y="88" width="84" height="10" rx="5" fill="#1d4ed8" fill-opacity="0.2" />
+                <rect x="48" y="108" width="136" height="8" rx="4" fill="#e2e8f0" />
+                <rect x="48" y="124" width="114" height="8" rx="4" fill="#e2e8f0" />
+                <rect x="48" y="146" width="96" height="24" rx="6" fill="#1d4ed8" />
+                <text x="64" y="162" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="600">Case Logged</text>
+
+                <!-- Right panel shield -->
+                <rect x="216" y="72" width="210" height="184" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+                <circle cx="321" cy="154" r="64" fill="#eff6ff" />
+                <circle cx="321" cy="154" r="48" fill="#dbeafe" fill-opacity="0.65" />
+                <path d="M321 106L358 121V153C358 179.5 342.1 200.8 321 208C299.9 200.8 284 179.5 284 153V121L321 106Z" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5" />
+                <!-- Padlock inside shield -->
+                <rect x="307" y="150" width="28" height="24" rx="5" fill="#1d4ed8" />
+                <path d="M313 150V143C313 138.6 316.6 135 321 135C325.4 135 329 138.6 329 143V150" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" />
+                <circle cx="321" cy="161" r="2.6" fill="#ffffff" />
+
+                <!-- Bottom status strip -->
+                <rect x="34" y="202" width="166" height="54" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+                <circle cx="52" cy="229" r="9" fill="#dcfce7" />
+                <path d="M48 229L51 232L56.5 226" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="68" y="225" fill="#0f172a" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Evidence Verified</text>
+                <text x="68" y="240" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9.5">ID: CS-2026-849201</text>
+
+                <!-- Helpline tag -->
+                <rect x="34" y="272" width="392" height="36" rx="8" fill="#fef2f2" stroke="#fecaca" />
+                <circle cx="54" cy="290" r="5" fill="#dc2626" />
+                <text x="68" y="294" fill="#991b1b" font-family="Inter, sans-serif" font-size="11" font-weight="600">Financial Cyber Fraud? Dial 1930 immediately within the Golden Hour.</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency 1930 Helpline Banner -->
+        <div class="emergency-banner card">
+          <div class="emergency-left">
+            <span class="emergency-badge">HELPLINE 1930 · FINANCIAL FRAUD</span>
+            <h2>Lost Money to UPI, Card, or Online Banking Fraud?</h2>
+            <p>
+              In real-life emergencies in India, dial the official National Cyber Crime Helpline <strong>1930</strong> right away (within 15–60 minutes) to help freeze fraudulent transfers, and report on <span class="mono-inline">cybercrime.gov.in</span>.
+            </p>
+          </div>
+          <div class="emergency-actions">
+            <button type="button" class="btn btn-danger" data-action="copy-1930">
+              Copy Helpline: 1930
+            </button>
+            <a href="#report" class="btn btn-outline" data-route="report">
+              File a Report
+            </a>
+          </div>
+        </div>
+
+        <!-- Crime Categories Quick-Report Grid -->
+        <section class="section-block" aria-labelledby="categories-title">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">REPORT BY CATEGORY</span>
+              <h2 id="categories-title">Choose a Cyber Crime Category</h2>
+            </div>
+            <a href="#report" class="btn btn-outline btn-sm" data-route="report">Open Full Form</a>
+          </div>
+
+          <div class="card-grid three-col">
+            <article class="card category-card">
+              <div class="cat-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <path d="M2 10h20M6 15h4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Financial &amp; UPI Fraud</h3>
+              <p>Unauthorized UPI transfers, fake payment links, OTP misuse, card cloning, or fraudulent loan apps.</p>
+              <button type="button" class="card-link-btn" data-report-category="Financial &amp; UPI Fraud">
+                Report Financial Fraud →
+              </button>
+            </article>
+
+            <article class="card category-card">
+              <div class="cat-icon icon-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 4h16v12H5.17L4 17.17V4z" />
+                  <path d="M12 8v4M12 15h.01" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Phishing &amp; SMS Scams</h3>
+              <p>Fake bank KYC messages, courier suspension links, malicious QR codes, and spoofed login pages.</p>
+              <button type="button" class="card-link-btn" data-report-category="Phishing &amp; Email/SMS Scams">
+                Report Phishing Attack →
+              </button>
+            </article>
+
+            <article class="card category-card">
+              <div class="cat-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" stroke-linecap="round" />
+                  <path d="M18 4l3 3-3 3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Identity Theft &amp; Takeover</h3>
+              <p>SIM swap fraud, hacked email or social logins, cloned profiles, and unauthorized ID misuse.</p>
+              <button type="button" class="card-link-btn" data-report-category="Identity Theft &amp; Account Takeover">
+                Report Identity Theft →
+              </button>
+            </article>
+
+            <article class="card category-card">
+              <div class="cat-icon icon-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z" />
+                  <path d="M9.5 12.5L11 14l3.5-4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Ransomware &amp; Malware</h3>
+              <p>Locked or encrypted files, spyware infections, suspicious APKs, and device compromise.</p>
+              <button type="button" class="card-link-btn" data-report-category="Ransomware &amp; Malware Attack">
+                Report Malware Incident →
+              </button>
+            </article>
+
+            <article class="card category-card">
+              <div class="cat-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  <path d="M9 9h6M9 13h4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Cyberbullying &amp; Harassment</h3>
+              <p>Online stalking, blackmail, morphed media threats, doxxing, and repeated abusive messaging.</p>
+              <button type="button" class="card-link-btn" data-report-category="Cyberbullying &amp; Online Harassment">
+                Report Harassment →
+              </button>
+            </article>
+
+            <article class="card category-card">
+              <div class="cat-icon icon-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                  <path d="M3 6h18M16 10a4 4 0 0 1-8 0" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>E-Commerce &amp; Job Scams</h3>
+              <p>Fake shopping websites, work-from-home task deposit traps, and investment fraud.</p>
+              <button type="button" class="card-link-btn" data-report-category="E-Commerce / Investment Scam">
+                Report Online Scam →
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- How Cyber Crime Portal Works -->
+        <section class="section-block" aria-labelledby="pipeline-title">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">PROCESS OVERVIEW</span>
+              <h2 id="pipeline-title">How Reporting &amp; Tracking Works</h2>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <div class="card step-card">
+              <span class="step-num">Step 1</span>
+              <h3>Submit Incident Details</h3>
+              <p>Select the crime type, enter when it happened, and attach screenshots, payment slips, or chat exports.</p>
+            </div>
+            <div class="card step-card">
+              <span class="step-num">Step 2</span>
+              <h3>Get Reference ID</h3>
+              <p>A unique Complaint ID (<span class="mono-inline">CS-2026-XXXXXX</span>) is generated and stored in your browser.</p>
+            </div>
+            <div class="card step-card">
+              <span class="step-num">Step 3</span>
+              <h3>Follow Case Timeline</h3>
+              <p>Check progress across Registration, Verification, Investigation, and Resolution on the Track page.</p>
+            </div>
+            <div class="card step-card">
+              <span class="step-num">Step 4</span>
+              <h3>Secure Your Accounts</h3>
+              <p>Review the Cyber Safety Tips and Readiness Checklist to protect your banking and social profiles.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Cases Showcase -->
+        <section class="section-block" aria-labelledby="saved-cases-title">
+          <div class="card demo-cases-panel">
+            <div class="demo-cases-text">
+              <span class="section-kicker">SAMPLE RECORDS</span>
+              <h2 id="saved-cases-title">Check Preloaded Complaints</h2>
+              <p>Click any sample Complaint ID to jump straight to the Track Complaint page and view its status timeline.</p>
+            </div>
+            <div class="demo-id-chips" id="home-demo-chips">
+              <button type="button" class="demo-id-chip" data-track-id="CS-2026-849201">
+                <span class="chip-id">CS-2026-849201</span>
+                <span class="chip-state state-investigating">Investigating</span>
+              </button>
+              <button type="button" class="demo-id-chip" data-track-id="CS-2026-592814">
+                <span class="chip-id">CS-2026-592814</span>
+                <span class="chip-state state-review">Under Review</span>
+              </button>
+              <button type="button" class="demo-id-chip" data-track-id="CS-2026-731045">
+                <span class="chip-id">CS-2026-731045</span>
+                <span class="chip-state state-resolved">Resolved</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Project Structure & Tech Stack -->
+        <section class="section-block" aria-labelledby="project-struct-title">
+          <div class="project-structure-card card">
+            <span class="section-kicker">📂 PROJECT FILES</span>
+            <h2 id="project-struct-title">How This Portal is Built</h2>
+            <div class="file-tree">
+              <div class="file-item">
+                <span class="fi-icon">🌐</span>
+                <span class="fi-name">index.html</span>
+                <span class="fi-desc">All 5 pages (SPA) — Home, Report, Track, Safety Tips, Contact Us. Single-file multi-page routing via hash.</span>
+                <span class="fi-lines">~999 lines</span>
+              </div>
+              <div class="file-item">
+                <span class="fi-icon">🎨</span>
+                <span class="fi-name">style.css</span>
+                <span class="fi-desc">Clean light theme, card layouts, responsive breakpoints, form styles, timeline, modals &amp; toast UI.</span>
+                <span class="fi-lines">~2200 lines</span>
+              </div>
+              <div class="file-item">
+                <span class="fi-icon">⚙️</span>
+                <span class="fi-name">script.js</span>
+                <span class="fi-desc">Hash-based router, form validation, localStorage persistence, evidence upload, toast notifications.</span>
+                <span class="fi-lines">~1441 lines</span>
+              </div>
+            </div>
+            <div class="tech-stack-row">
+              <span class="tech-badge tech-html">HTML5</span>
+              <span class="tech-badge tech-css">CSS3</span>
+              <span class="tech-badge tech-js">Vanilla JS</span>
+              <span class="tech-badge tech-ls">localStorage</span>
+            </div>
+            <p class="ps-desc">Zero frameworks · Zero backend · Zero database — runs entirely in the browser. Built for cybercrime reporting UI/UX flows.</p>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: REPORT CYBER CRIME ==================== -->
+    <section id="page-report" class="page-view" data-page="report" aria-labelledby="report-heading" hidden>
+      <div class="container">
+        <div class="page-header-bar">
+          <div>
+            <span class="section-kicker">COMPLAINT REGISTRATION</span>
+            <h1 id="report-heading">Report a Cyber Crime</h1>
+            <p class="page-lead">Fill out the form below and attach supporting files. A Complaint ID is created and saved locally in <span class="mono-inline">localStorage</span>.</p>
+          </div>
+          <div class="header-utility-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-fill-sample">
+              Fill Sample Data
+            </button>
+            <button type="button" class="btn btn-danger-soft btn-sm" data-action="open-helpline">
+              1930 Helpline
+            </button>
+          </div>
+        </div>
+
+        <div class="info-warning-box card">
+          <div class="warning-icon" aria-hidden="true">!</div>
+          <div>
+            <strong>Notice:</strong> All entries stay in your browser (<span class="mono-inline">localStorage</span>). Never enter real banking PINs, passwords, or confidential Aadhaar/PAN numbers. For real emergencies, call <strong>1930</strong>.
+          </div>
+        </div>
+
+        <div class="report-layout">
+          <!-- Main Complaint Form -->
+          <form id="complaint-form" class="card form-card" novalidate>
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="form-step-badge">1</span>
+                <div>
+                  <h2>Incident Details</h2>
+                  <p>Describe what happened, where it occurred, and any financial impact.</p>
+                </div>
+              </div>
+
+              <div class="form-grid two-col">
+                <div class="form-group">
+                  <label for="crime-category">Crime Category <span class="req">*</span></label>
+                  <select id="crime-category" name="category" required>
+                    <option value="">-- Select Crime Category --</option>
+                    <option value="Financial & UPI Fraud">Financial &amp; UPI Fraud</option>
+                    <option value="Phishing & Email/SMS Scams">Phishing &amp; Email/SMS Scams</option>
+                    <option value="Identity Theft & Account Takeover">Identity Theft &amp; Account Takeover</option>
+                    <option value="Ransomware & Malware Attack">Ransomware &amp; Malware Attack</option>
+                    <option value="Cyberbullying & Online Harassment">Cyberbullying &amp; Online Harassment</option>
+                    <option value="Social Media Impersonation">Social Media Impersonation</option>
+                    <option value="E-Commerce / Investment Scam">E-Commerce / Investment Scam</option>
+                    <option value="Data Breach / Unauthorized Access">Data Breach / Unauthorized Access</option>
+                    <option value="Other Cyber Offence">Other Cyber Offence</option>
+                  </select>
+                  <span class="field-error" id="err-category"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="incident-platform">Platform / Channel <span class="req">*</span></label>
+                  <select id="incident-platform" name="platform" required>
+                    <option value="">-- Select Platform --</option>
+                    <option value="UPI / Banking App">UPI / Banking App</option>
+                    <option value="WhatsApp / Messaging">WhatsApp / Messaging</option>
+                    <option value="Instagram / Facebook / X">Instagram / Facebook / X</option>
+                    <option value="Email / Web Portal">Email / Web Portal</option>
+                    <option value="SMS / Phone Call">SMS / Phone Call</option>
+                    <option value="Desktop / Workstation">Desktop / Workstation</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="field-error" id="err-platform"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="incident-datetime">Date &amp; Time of Incident <span class="req">*</span></label>
+                  <input type="datetime-local" id="incident-datetime" name="datetime" required />
+                  <span class="field-error" id="err-datetime"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="financial-loss">Estimated Financial Loss (INR ₹) <span class="optional">(Optional)</span></label>
+                  <input type="number" id="financial-loss" name="financialLoss" min="0" step="1" placeholder="e.g. 15000 (0 if none)" />
+                  <span class="field-hint" id="loss-hint">Amounts above ₹0 highlight 1930 helpline priority.</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="incident-title">Incident Subject / Summary <span class="req">*</span></label>
+                <input type="text" id="incident-title" name="title" maxlength="120" placeholder="e.g. Unauthorized UPI debit after fake courier SMS link" required />
+                <span class="field-error" id="err-title"></span>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="incident-description">Detailed Description <span class="req">*</span></label>
+                  <span class="char-counter" id="desc-counter">0 / 1500</span>
+                </div>
+                <textarea id="incident-description" name="description" rows="5" maxlength="1500" placeholder="Explain how the incident happened, URLs or handles involved, and transaction references (minimum 25 characters)..." required></textarea>
+                <span class="field-error" id="err-description"></span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="form-step-badge">2</span>
+                <div>
+                  <h2>Complainant &amp; Suspect Info</h2>
+                  <p>Contact details for your demo receipt and any known suspect identifiers.</p>
+                </div>
+              </div>
+
+              <div class="form-grid two-col">
+                <div class="form-group">
+                  <label for="complainant-name">Full Name <span class="req">*</span></label>
+                  <input type="text" id="complainant-name" name="fullName" placeholder="e.g. Aarav Mehta" required />
+                  <span class="field-error" id="err-fullName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="complainant-email">Email Address <span class="req">*</span></label>
+                  <input type="email" id="complainant-email" name="email" placeholder="e.g. aarav@example.com" required />
+                  <span class="field-error" id="err-email"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="complainant-phone">Mobile Number <span class="req">*</span></label>
+                  <input type="tel" id="complainant-phone" name="phone" placeholder="e.g. 9876543210" required />
+                  <span class="field-error" id="err-phone"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="complainant-location">City &amp; State <span class="req">*</span></label>
+                  <input type="text" id="complainant-location" name="location" placeholder="e.g. Bengaluru, Karnataka" required />
+                  <span class="field-error" id="err-location"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="suspect-info">Suspect Handle / URL / UPI ID / Phone <span class="optional">(Optional)</span></label>
+                <input type="text" id="suspect-info" name="suspectInfo" placeholder="e.g. fake-support@upi, https://example.invalid, @impersonator" />
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="form-step-badge">3</span>
+                <div>
+                  <h2>Upload Supporting Evidence</h2>
+                  <p>Attach screenshots, PDFs, or logs (up to 5 files, max 5 MB each; stored locally).</p>
+                </div>
+              </div>
+
+              <div class="dropzone" id="evidence-dropzone" tabindex="0" role="button" aria-label="Upload evidence files by clicking or dragging files here">
+                <input type="file" id="evidence-input" multiple accept=".png,.jpg,.jpeg,.webp,.pdf,.txt,.log,.csv,.json" hidden />
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" />
+                    <polyline points="17 8 12 3 7 8" stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="12" y1="3" x2="12" y2="15" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <p class="dropzone-title">Drag &amp; drop files here, or <span class="text-blue">browse from device</span></p>
+                <p class="dropzone-sub">Accepted: PNG, JPG, WEBP, PDF, TXT, LOG, CSV, JSON</p>
+              </div>
+
+              <div id="evidence-list" class="evidence-list" aria-live="polite"></div>
+            </div>
+
+            <div class="form-section form-footer-section">
+              <label class="checkbox-row">
+                <input type="checkbox" id="confirm-notice" name="confirmNotice" required />
+                <span>I understand complaints are stored locally in this browser and are not forwarded to law enforcement.</span>
+              </label>
+              <span class="field-error" id="err-confirmNotice"></span>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-outline" id="btn-reset-form">Clear Form</button>
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-complaint">
+                  Submit &amp; Generate Complaint ID
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Side Panel -->
+          <aside class="report-sidebar">
+            <div class="card sidebar-card">
+              <div class="sidebar-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 260 138" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="8" width="244" height="122" rx="10" fill="#f8fafc" stroke="#e2e8f0" />
+                  <path d="M28 40H132M28 58H106M28 76H142" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="198" cy="68" r="26" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+                  <path d="M188 68l7 7 14-14" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="28" y="108" fill="#475569" font-family="Inter, sans-serif" font-size="10" font-weight="600">EVIDENCE CHECKLIST</text>
+                </svg>
+              </div>
+              <h3>Helpful Evidence to Keep</h3>
+              <ul class="bullet-list">
+                <li>Full screenshots showing the URL bar, sender ID, and date/time.</li>
+                <li>Bank transaction or UPI UTR reference numbers.</li>
+                <li>Original suspicious emails, SMS messages, or chat exports.</li>
+              </ul>
+            </div>
+
+            <div class="card sidebar-card helpline-side-card">
+              <span class="emergency-badge">IMMEDIATE ACTION</span>
+              <h3>Helpline 1930</h3>
+              <p>If money was debited recently in a real incident, dial <strong>1930</strong> immediately so banking fraud desks can flag the transfer.</p>
+              <button type="button" class="btn btn-danger-soft btn-block" data-action="copy-1930">
+                Copy 1930 Number
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: TRACK COMPLAINT ==================== -->
+    <section id="page-track" class="page-view" data-page="track" aria-labelledby="track-heading" hidden>
+      <div class="container">
+        <div class="page-header-bar">
+          <div>
+            <span class="section-kicker">CASE STATUS</span>
+            <h1 id="track-heading">Track Your Complaint</h1>
+            <p class="page-lead">Search by Complaint ID to review its timeline, attached evidence metadata, and case details saved in <span class="mono-inline">localStorage</span>.</p>
+          </div>
+          <div class="header-utility-actions">
+            <a href="#report" class="btn btn-primary btn-sm" data-route="report">+ New Complaint</a>
+          </div>
+        </div>
+
+        <!-- Search Box -->
+        <div class="card track-search-panel">
+          <form id="track-search-form" class="track-search-form" novalidate>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+              </svg>
+              <input type="text" id="track-id-input" placeholder="Enter Complaint ID (e.g. CS-2026-849201)" aria-label="Complaint ID" autocomplete="off" />
+            </div>
+            <button type="submit" class="btn btn-primary">Track Status</button>
+          </form>
+
+          <div class="quick-cases-bar">
+            <span class="quick-label">Quick Select:</span>
+            <div id="track-quick-chips" class="quick-chips-list"></div>
+          </div>
+        </div>
+
+        <!-- Active Complaint Result & Timeline -->
+        <div id="track-result-area" class="track-result-area"></div>
+
+        <!-- All Stored Complaints Table -->
+        <section class="section-block" aria-labelledby="stored-list-title">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">SAVED IN BROWSER</span>
+              <h2 id="stored-list-title">All Saved Complaints</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-restore-demo">
+              Reset Seed Cases
+            </button>
+          </div>
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="cases-table">
+                <thead>
+                  <tr>
+                    <th>Complaint ID</th>
+                    <th>Category</th>
+                    <th>Subject</th>
+                    <th>Reported On</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="saved-cases-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: CYBER SAFETY TIPS ==================== -->
+    <section id="page-safety" class="page-view" data-page="safety" aria-labelledby="safety-heading" hidden>
+      <div class="container">
+        <div class="page-header-bar">
+          <div>
+            <span class="section-kicker">PREVENTION GUIDE</span>
+            <h1 id="safety-heading">Cyber Safety Tips &amp; Checklist</h1>
+            <p class="page-lead">Practical security habits to avoid UPI scams, spot phishing links, and check your personal account readiness.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Hygiene Readiness Score + SVG Illustration -->
+        <div class="safety-hero-grid">
+          <div class="card readiness-card">
+            <div class="readiness-header">
+              <div>
+                <span class="section-kicker">SELF-CHECK</span>
+                <h2>Personal Cyber Safety Score</h2>
+              </div>
+              <div class="score-badge" id="hygiene-score-badge">0%</div>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="hygiene-progress-fill" style="width: 0%;"></div>
+            </div>
+            <p class="readiness-status" id="hygiene-status-text">Check the items below to calculate your current score.</p>
+
+            <div class="hygiene-checklist" id="hygiene-checklist">
+              <label class="hygiene-item">
+                <input type="checkbox" data-hygiene="mfa" />
+                <span>App-based 2FA / MFA enabled on email &amp; banking accounts</span>
+              </label>
+              <label class="hygiene-item">
+                <input type="checkbox" data-hygiene="pw" />
+                <span>Unique 14+ character passwords stored in a password manager</span>
+              </label>
+              <label class="hygiene-item">
+                <input type="checkbox" data-hygiene="upi" />
+                <span>Never enter UPI PIN to "receive" money or scan unknown QR codes</span>
+              </label>
+              <label class="hygiene-item">
+                <input type="checkbox" data-hygiene="updates" />
+                <span>Phone OS, browser, and banking apps kept up to date</span>
+              </label>
+              <label class="hygiene-item">
+                <input type="checkbox" data-hygiene="sim" />
+                <span>SIM lock / carrier port-out PIN enabled to prevent SIM swap</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card safety-illustration-card">
+            <svg viewBox="0 0 360 225" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Account Security Shield Illustration">
+              <rect x="12" y="12" width="336" height="201" rx="12" fill="#f8fafc" stroke="#e2e8f0" />
+              <circle cx="180" cy="112" r="66" fill="#eff6ff" />
+              <circle cx="180" cy="112" r="46" fill="#dbeafe" />
+              <path d="M180 68L218 84V114C218 139 201.8 159.8 180 166C158.2 159.8 142 139 142 114V84L180 68Z" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.4" />
+              <path d="M166 115L175 124L195 103" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="28" y="30" width="88" height="24" rx="6" fill="#ffffff" stroke="#bfdbfe" />
+              <text x="40" y="46" fill="#1d4ed8" font-family="Inter, sans-serif" font-size="10" font-weight="600">2FA Active</text>
+              <rect x="234" y="170" width="98" height="24" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+              <text x="245" y="186" fill="#15803d" font-family="Inter, sans-serif" font-size="10" font-weight="600">Verify Links</text>
+            </svg>
+            <div class="golden-hour-box">
+              <strong>Golden Hour Action:</strong> Freeze compromised cards in your banking app, call <strong>1930</strong> immediately, and save screenshots before deleting scam messages.
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="safety-controls">
+          <div class="filter-tabs" id="safety-filter-tabs" role="tablist" aria-label="Safety Tip Categories">
+            <button type="button" class="filter-tab active" data-filter="all">All Tips</button>
+            <button type="button" class="filter-tab" data-filter="financial">Financial &amp; UPI</button>
+            <button type="button" class="filter-tab" data-filter="phishing">Phishing</button>
+            <button type="button" class="filter-tab" data-filter="accounts">Passwords &amp; 2FA</button>
+            <button type="button" class="filter-tab" data-filter="social">Social Media</button>
+            <button type="button" class="filter-tab" data-filter="devices">Devices &amp; Malware</button>
+          </div>
+          <div class="safety-search-wrap">
+            <input type="search" id="safety-search-input" placeholder="Search tips (e.g. OTP, QR, SIM, backup)..." aria-label="Search cyber safety tips" />
+          </div>
+        </div>
+
+        <!-- Tips Cards Grid -->
+        <div id="safety-tips-grid" class="card-grid three-col"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: CONTACT US ==================== -->
+    <section id="page-contact" class="page-view" data-page="contact" aria-labelledby="contact-heading" hidden>
+      <div class="container">
+        <div class="page-header-bar">
+          <div>
+            <span class="section-kicker">HELP &amp; SUPPORT</span>
+            <h1 id="contact-heading">Contact Cyber Crime Portal</h1>
+            <p class="page-lead">Send a demo inquiry, check emergency 1930 helpline steps, or browse common questions.</p>
+          </div>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Contact Form -->
+          <form id="contact-form" class="card form-card" novalidate>
+            <div class="form-section-head">
+              <span class="form-step-badge">?</span>
+              <div>
+                <h2>Send an Inquiry (Demo)</h2>
+                <p>Validated locally and logged with an instant demo ticket number.</p>
+              </div>
+            </div>
+
+            <div class="form-grid two-col">
+              <div class="form-group">
+                <label for="contact-name">Your Name <span class="req">*</span></label>
+                <input type="text" id="contact-name" name="name" placeholder="e.g. Priya Nair" required />
+                <span class="field-error" id="err-contact-name"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email">Email Address <span class="req">*</span></label>
+                <input type="email" id="contact-email" name="email" placeholder="e.g. priya@example.com" required />
+                <span class="field-error" id="err-contact-email"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-topic">Inquiry Topic <span class="req">*</span></label>
+              <select id="contact-topic" name="topic" required>
+                <option value="">-- Select Topic --</option>
+                <option value="Complaint Follow-up">Complaint Follow-up</option>
+                <option value="Evidence Submission Help">Evidence Submission Help</option>
+                <option value="Cyber Awareness Workshop">Cyber Awareness Workshop</option>
+                <option value="Portal Feedback">Portal Feedback</option>
+              </select>
+              <span class="field-error" id="err-contact-topic"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message <span class="req">*</span></label>
+              <textarea id="contact-message" name="message" rows="5" maxlength="1000" placeholder="Write your question or message..." required></textarea>
+              <span class="field-error" id="err-contact-message"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </div>
+
+            <div id="contact-sent-log" class="contact-sent-log" hidden></div>
+          </form>
+
+          <!-- Contact Sidebar -->
+          <aside class="contact-sidebar">
+            <div class="card helpline-hero-card">
+              <span class="emergency-badge">24×7 NATIONAL HELPLINE</span>
+              <div class="helpline-big-number">1930</div>
+              <p>For active online financial fraud in India, call <strong>1930</strong> immediately. Keep your bank name, transaction UTR ID, and timestamp ready.</p>
+              <div class="helpline-btn-row">
+                <button type="button" class="btn btn-danger" data-action="copy-1930">Copy 1930</button>
+                <button type="button" class="btn btn-outline" data-action="open-helpline">View Protocol</button>
+              </div>
+            </div>
+
+            <div class="card sidebar-card">
+              <h3>Demo Helpdesk Details</h3>
+              <div class="desk-list">
+                <div class="desk-item">
+                  <span class="desk-label">Demo Coordination Office</span>
+                  <span class="desk-val">Sector 18 Cyber Bhawan, Demo City 110001</span>
+                </div>
+                <div class="desk-item">
+                  <span class="desk-label">Support Email (Demo)</span>
+                  <span class="desk-val mono-inline">desk@cybercrimeportal-demo.local</span>
+                </div>
+                <div class="desk-item">
+                  <span class="desk-label">Availability</span>
+                  <span class="desk-val">24×7 Self-Service Demo Intake</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Interactive FAQ Accordion -->
+        <section class="section-block" aria-labelledby="faq-title">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">FAQ</span>
+              <h2 id="faq-title">Frequently Asked Questions</h2>
+            </div>
+          </div>
+          <div class="faq-list" id="faq-list">
+            <div class="card faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Is Cyber Crime Portal an official government reporting service?</span>
+                <span class="faq-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>No. This is a demonstration web portal built with HTML, CSS, and JavaScript. Complaints are saved only in your browser's <code>localStorage</code>. For real cybercrimes in India, call 1930 or report via the official National Cyber Crime Reporting Portal.</p>
+              </div>
+            </div>
+            <div class="card faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How does complaint tracking work without a backend database?</span>
+                <span class="faq-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>When you submit a report, the portal generates a unique Demo Complaint ID (such as <code>CS-2026-XXXXXX</code>) and saves the full record—including its timeline steps and uploaded file metadata—into browser <code>localStorage</code> so it persists across page reloads.</p>
+              </div>
+            </div>
+            <div class="card faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>What should I do immediately after losing money to a UPI or phishing scam?</span>
+                <span class="faq-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>Call <strong>1930</strong> immediately, block compromised cards/UPI via your bank app, save screenshots and UTR transaction IDs, and change passwords from a clean device.</p>
+              </div>
+            </div>
+            <div class="card faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Are my uploaded evidence files sent over the internet?</span>
+                <span class="faq-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>No. Everything stays client-side inside your browser. File types and sizes are validated locally and stored as safe metadata in <code>localStorage</code>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-text">
+            <span class="brand-name">Cyber Crime Portal</span>
+            <span class="brand-tag">Demonstration Portal</span>
+          </div>
+        </div>
+        <p class="footer-disclaimer">
+          This is a demonstration portal, not an official government reporting service. All complaints, timelines, and reference IDs are simulated locally in your browser.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#home" data-route="home">Home</a></li>
+          <li><a href="#report" data-route="report">Report Cyber Crime</a></li>
+          <li><a href="#track" data-route="track">Track Complaint</a></li>
+          <li><a href="#safety" data-route="safety">Cyber Safety Tips</a></li>
+          <li><a href="#contact" data-route="contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Helpline</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" data-action="open-helpline">Helpline 1930 Protocol</button></li>
+          <li><button type="button" class="footer-link-btn" data-action="copy-1930">Copy 1930 Number</button></li>
+          <li><a href="#safety" data-route="safety">Safety Checklist</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Cyber Crime Portal (Demonstration)</span>
+      <span>Built with HTML, CSS &amp; JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Modal: Complaint Registration Receipt -->
+  <div id="receipt-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title" hidden>
+    <div class="modal-card card">
+      <button type="button" class="modal-close" data-close-modal="receipt-modal" aria-label="Close modal">×</button>
+      <div class="modal-success-icon" aria-hidden="true">✓</div>
+      <span class="section-kicker">COMPLAINT SAVED</span>
+      <h2 id="receipt-modal-title">Complaint Registered</h2>
+      <p class="modal-sub">Keep your Demo Complaint ID below to track status updates on the Track Complaint page.</p>
+
+      <div class="receipt-id-box">
+        <span class="receipt-label">GENERATED COMPLAINT ID</span>
+        <div class="receipt-id-row">
+          <code id="modal-complaint-id">CS-2026-000000</code>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-copy-receipt-id">Copy ID</button>
+        </div>
+      </div>
+
+      <div id="modal-receipt-meta" class="receipt-meta-grid"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="btn-download-receipt">Download Receipt (.txt)</button>
+        <button type="button" class="btn btn-primary" id="btn-go-track-new">Track This Complaint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Cybercrime Helpline 1930 -->
+  <div id="helpline-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpline-modal-title" hidden>
+    <div class="modal-card card">
+      <button type="button" class="modal-close" data-close-modal="helpline-modal" aria-label="Close modal">×</button>
+      <span class="emergency-badge">NATIONAL CYBER CRIME HELPLINE</span>
+      <h2 id="helpline-modal-title">Emergency Helpline: <span class="text-red">1930</span></h2>
+      <p class="modal-sub">
+        In India, <strong>1930</strong> is the official 24×7 helpline for reporting financial cyber fraud and requesting rapid freeze action on fraudulent transactions.
+      </p>
+
+      <div class="helpline-checklist">
+        <div class="helpline-step">
+          <span class="step-pill">1</span>
+          <div>
+            <strong>Call Immediately</strong>
+            <p>Dial <strong>1930</strong> right away after an unauthorized debit or UPI scam.</p>
+          </div>
+        </div>
+        <div class="helpline-step">
+          <span class="step-pill">2</span>
+          <div>
+            <strong>Keep Key Details Ready</strong>
+            <p>Bank name, UPI transaction/UTR ID, suspect account/phone, and exact loss amount.</p>
+          </div>
+        </div>
+        <div class="helpline-step">
+          <span class="step-pill">3</span>
+          <div>
+            <strong>Demo Notice</strong>
+            <p>Cyber Crime Portal is a demonstration UI; clicking below copies 1930 or opens a practice report form.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" data-action="copy-1930">Copy 1930 Number</button>
+        <a href="#report" class="btn btn-primary" data-route="report" data-close-modal="helpline-modal">File Demo Report</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
